@@ -29,6 +29,27 @@ h2{margin:0 0 14px;color:var(--navy);font-size:22px}
 .service .ico{width:42px;height:42px;border-radius:12px;background:#edf0ff;display:grid;place-items:center;font-size:22px}
 .status{margin-right:auto;background:#e4f6eb;color:#14733d;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
 .soon{background:#fff3d8;color:#8b5a00}
+.xray-toggle{width:100%;font:inherit;text-align:right;cursor:pointer;color:inherit;background:#fff}
+.xray-toggle:focus-visible,.search-box:focus-visible{outline:3px solid #d6a52b;outline-offset:3px}
+.xray-toggle .toggle-hint{margin-right:auto;color:var(--blue);font-size:13px;font-weight:bold}
+.xray-catalog[hidden]{display:none}
+.search-wrap{margin:12px 0 18px}
+.search-box{width:100%;padding:14px 16px;border:1px solid #d8deed;border-radius:12px;font:inherit;font-size:16px;direction:auto;background:#fff}
+.search-help{font-size:13px;color:var(--muted);margin:7px 2px}
+.xray-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.xray-group{border:1px solid #e7eaf3;border-radius:14px;padding:14px;background:#fbfcff}
+.xray-group h3{margin:0;color:var(--navy);font-size:17px}
+.category-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0 10px;border:0;border-bottom:1px solid #e7eaf3;background:transparent;color:inherit;font:inherit;font-weight:bold;text-align:right;cursor:pointer}
+.category-toggle:focus-visible{outline:3px solid #d6a52b;outline-offset:3px;border-radius:6px}
+.category-toggle .category-arrow{color:var(--blue);font-size:18px}
+.xray-group .exam-list{padding-top:10px}
+.xray-group .exam-list[hidden]{display:none}
+.exam-list{display:grid;gap:8px}
+.exam-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:9px;background:#fff;border:1px solid #edf0f6}
+.exam-item .ar{font-weight:bold}
+.exam-item .en{color:var(--muted);font-size:13px;direction:ltr;text-align:left}
+.no-results{padding:14px;text-align:center;color:var(--muted);background:#f7f8fc;border-radius:12px}
+@media(max-width:560px){.actions,.grid,.xray-grid{grid-template-columns:1fr}.panel{padding:18px}.logo{max-height:300px}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .info{background:#f7f8fc;border-radius:14px;padding:15px}
 .info strong{display:block;color:var(--navy);margin-bottom:4px}
@@ -61,7 +82,74 @@ footer{background:#11166f;color:#e8eaff;text-align:center;padding:22px 12px;font
  </section>
  <section class="panel">
   <h2>خدماتنا</h2>
-  <div class="service"><span class="ico">🩻</span><strong>الأشعة العادية (X-Ray)</strong><span class="status">متاحة حاليًا</span></div>
+  <button class="service xray-toggle" id="xrayToggle" type="button" aria-expanded="false" aria-controls="xrayCatalog"><span class="ico">🩻</span><strong>الأشعة العادية (X-Ray)</strong><span class="status">متاحة حاليًا</span><span class="toggle-hint" id="xrayToggleHint">عرض الفحوصات ⌄</span></button>
+  <section class="panel xray-catalog" id="xrayCatalog" hidden aria-label="قائمة فحوصات الأشعة العادية">
+   <h2>فحوصات الأشعة العادية — X-Ray Examinations</h2>
+   <div class="search-wrap">
+    <input class="search-box" id="xraySearch" type="search" placeholder="ابحث باسم الفحص أو الاختصار بالعربي أو الإنجليزي..." aria-label="ابحث في فحوصات الأشعة العادية">
+    <p class="search-help">اكتب اسم الفحص بالعربي أو الإنجليزي أو الاختصار، وستظهر كل النتائج المطابقة من جميع الأقسام.</p>
+   </div>
+   <div class="xray-grid" id="xrayGroups">
+    <section class="xray-group" data-category="upper">
+     <h3><button class="category-toggle" type="button" aria-expanded="false"><span>الأطراف العلوية — Upper Limbs</span><span class="category-arrow">＋</span></button></h3>
+     <div class="exam-list">
+      <div class="exam-item" data-search="يد hand"><span class="ar">يد</span><span class="en">Hand</span></div>
+      <div class="exam-item" data-search="رسغ wrist"><span class="ar">رسغ</span><span class="en">Wrist</span></div>
+      <div class="exam-item" data-search="ساعد forearm"><span class="ar">ساعد</span><span class="en">Forearm</span></div>
+      <div class="exam-item" data-search="كوع elbow"><span class="ar">كوع</span><span class="en">Elbow</span></div>
+      <div class="exam-item" data-search="عضد humerus"><span class="ar">عضد</span><span class="en">Humerus</span></div>
+      <div class="exam-item" data-search="كتف shoulder"><span class="ar">كتف</span><span class="en">Shoulder</span></div>
+     </div>
+    </section>
+    <section class="xray-group" data-category="lower">
+     <h3><button class="category-toggle" type="button" aria-expanded="false"><span>الأطراف السفلية — Lower Limbs</span><span class="category-arrow">＋</span></button></h3>
+     <div class="exam-list">
+      <div class="exam-item" data-search="قدم foot"><span class="ar">قدم</span><span class="en">Foot</span></div>
+      <div class="exam-item" data-search="كاحل ankle"><span class="ar">كاحل</span><span class="en">Ankle</span></div>
+      <div class="exam-item" data-search="ساق leg"><span class="ar">ساق</span><span class="en">Leg</span></div>
+      <div class="exam-item" data-search="ركبة knee"><span class="ar">ركبة</span><span class="en">Knee</span></div>
+      <div class="exam-item" data-search="فخذ femur"><span class="ar">فخذ</span><span class="en">Femur</span></div>
+      <div class="exam-item" data-search="مفصل مفصل الحوض hip joint hip"><span class="ar">مفصل الحوض</span><span class="en">Hip Joint</span></div>
+      <div class="exam-item" data-search="حوض pelvis"><span class="ar">الحوض</span><span class="en">Pelvis</span></div>
+     </div>
+    </section>
+    <section class="xray-group" data-category="spine">
+     <h3><button class="category-toggle" type="button" aria-expanded="false"><span>الفقرات — Spine</span><span class="category-arrow">＋</span></button></h3>
+     <div class="exam-list">
+      <div class="exam-item" data-search="الفقرات العنقية فقرات عنقية cervical spine c.s cs"><span class="ar">الفقرات العنقية</span><span class="en">C.S. — Cervical Spine</span></div>
+      <div class="exam-item" data-search="الفقرات الصدرية فقرات صدرية dorsal spine d.spine d spine thoracic spine"><span class="ar">الفقرات الصدرية</span><span class="en">D.Spine — Dorsal Spine</span></div>
+      <div class="exam-item" data-search="الفقرات القطنية العجزية الفقرات القطنية والعجزية l.s.s lss"><span class="ar">الفقرات القطنية العجزية</span><span class="en">L.S.S.</span></div>
+     </div>
+    </section>
+    <section class="xray-group" data-category="skull">
+     <h3><button class="category-toggle" type="button" aria-expanded="false"><span>الجمجمة — Skull</span><span class="category-arrow">＋</span></button></h3>
+     <div class="exam-list">
+      <div class="exam-item" data-search="عظمة الانف عظمة الأنف nasal bone nasal bones"><span class="ar">عظمة الأنف</span><span class="en">Nasal Bones</span></div>
+      <div class="exam-item" data-search="بلعوم nasopharynx naso pharynx"><span class="ar">بلعوم أفقي</span><span class="en">Nasopharynx</span></div>
+      <div class="exam-item" data-search="جيوب انفية الجيوب الانفية paranasal sinuses p.n.s pns"><span class="ar">الجيوب الأنفية</span><span class="en">P.N.S.</span></div>
+     </div>
+    </section>
+    <section class="xray-group" data-category="contrast">
+     <h3><button class="category-toggle" type="button" aria-expanded="false"><span>فحوصات الصبغة — Contrast Studies</span><span class="category-arrow">＋</span></button></h3>
+     <div class="exam-list">
+      <div class="exam-item" data-search="مسالك بالصبغة ivp i.v.p"><span class="ar">مسالك بالصبغة</span><span class="en">I.V.P.</span></div>
+      <div class="exam-item" data-search="صبغة الرحم hysterosalpingography hsg h.s.g"><span class="ar">صبغة الرحم</span><span class="en">H.S.G.</span></div>
+      <div class="exam-item" data-search="فحص المريء والمعدة بالباريوم المرئ والمعدة بالباريوم ba-swallow barium swallow"><span class="ar">فحص المريء والمعدة بالباريوم</span><span class="en">Ba-Swallow</span></div>
+     </div>
+    </section>
+    <section class="xray-group" data-category="other">
+     <h3><button class="category-toggle" type="button" aria-expanded="false"><span>فحوصات أخرى — Other Examinations</span><span class="category-arrow">＋</span></button></h3>
+     <div class="exam-list">
+      <div class="exam-item" data-search="صدر chest"><span class="ar">صدر</span><span class="en">Chest</span></div>
+      <div class="exam-item" data-search="ضلوع ribs"><span class="ar">ضلوع</span><span class="en">Ribs</span></div>
+      <div class="exam-item" data-search="بطن abdomen abd"><span class="ar">بطن</span><span class="en">Abd.</span></div>
+      <div class="exam-item" data-search="بطن وحوض abdomen and pelvis abd.pel abd pel"><span class="ar">بطن وحوض</span><span class="en">Abd.Pel.</span></div>
+      <div class="exam-item" data-search="مسالك ut u.t urinary tract"><span class="ar">مسالك</span><span class="en">U.T.</span></div>
+     </div>
+    </section>
+   </div>
+   <p class="no-results" id="xrayNoResults" hidden>لا توجد فحوصات مطابقة لبحثك — No matching examinations.</p>
+  </section>
   <div class="service"><span class="ico">〰️</span><strong>السونار (Ultrasound)</strong><span class="status soon">قريبًا</span></div>
   <div class="service"><span class="ico">🩺</span><strong>الدوبلر (Doppler)</strong><span class="status soon">قريبًا</span></div>
   <div class="service"><span class="ico">🖥️</span><strong>الأشعة المقطعية (CT)</strong><span class="status soon">قريبًا</span></div>
@@ -83,5 +171,58 @@ footer{background:#11166f;color:#e8eaff;text-align:center;padding:22px 12px;font
  </section>
 </main>
 <footer>مركز الرواد للأشعة · ALROWAD RADIOLOGY CENTER</footer>
+<script>
+(function(){
+ const toggle=document.getElementById('xrayToggle');
+ const catalog=document.getElementById('xrayCatalog');
+ const hint=document.getElementById('xrayToggleHint');
+ const search=document.getElementById('xraySearch');
+ const groups=[...document.querySelectorAll('.xray-group')];
+ const noResults=document.getElementById('xrayNoResults');
+ function setGroupOpen(group,open){
+  const button=group.querySelector('.category-toggle');
+  const list=group.querySelector('.exam-list');
+  button.setAttribute('aria-expanded',String(open));
+  list.hidden=!open;
+  button.querySelector('.category-arrow').textContent=open?'−':'＋';
+ }
+ groups.forEach(function(group){
+  const button=group.querySelector('.category-toggle');
+  button.addEventListener('click',function(){
+   setGroupOpen(group,button.getAttribute('aria-expanded')!=='true');
+  });
+  setGroupOpen(group,false);
+ });
+ toggle.addEventListener('click',function(){
+  const opening=catalog.hidden;
+  catalog.hidden=!opening;
+  toggle.setAttribute('aria-expanded',String(opening));
+  hint.textContent=opening?'إخفاء الفحوصات ⌃':'عرض الفحوصات ⌄';
+  if(opening) search.focus();
+ });
+ function normalize(value){
+  return value.toLocaleLowerCase('ar').normalize('NFD')
+   .replace(/[\u064B-\u065F\u0670]/g,'')
+   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي')
+   .replace(/[.\-_/]+/g,' ').replace(/\s+/g,' ').trim();
+ }
+ search.addEventListener('input',function(){
+  const term=normalize(search.value);
+  let visibleCount=0;
+  groups.forEach(function(group){
+   let groupCount=0;
+   group.querySelectorAll('.exam-item').forEach(function(item){
+    const haystack=normalize(item.dataset.search+' '+item.textContent);
+    const matches=!term||haystack.includes(term);
+    item.hidden=!matches;
+    if(matches){groupCount++;visibleCount++;}
+   });
+   group.hidden=groupCount===0;
+   if(term) setGroupOpen(group,groupCount>0);
+  });
+  noResults.hidden=visibleCount!==0;
+ });
+})();
+</script>
 </body>
 </html>
